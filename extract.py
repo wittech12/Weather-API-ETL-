@@ -1,3 +1,5 @@
+#code from openmeteo
+
 import openmeteo_requests
 
 import pandas as pd
@@ -50,6 +52,7 @@ hourly_data["precipitation"] = hourly_precipitation
 hourly_data["wind_speed_10m"] = hourly_wind_speed_10m
 
 hourly_dataframe = pd.DataFrame(data = hourly_data)
+hourly_dataframe["location"] = "Manila"
 print("\nHourly data\n", hourly_dataframe)
 
 # Process daily data. The order of variables needs to be the same as requested.
@@ -68,4 +71,9 @@ daily_data = {
 daily_data["sunshine_duration"] = daily_sunshine_duration
 
 daily_dataframe = pd.DataFrame(data = daily_data)
+daily_dataframe["location"] = "Manila"
 print("\nDaily data\n", daily_dataframe)
+
+print(daily_dataframe.isnull().value_counts())
+print(hourly_dataframe.head())
+print(daily_dataframe["date"][0].tz)
